@@ -1,0 +1,8 @@
+{
+  "total_tested": 11,
+  "action_accuracy_pct": 100.0,
+  "false_auto_applies": 0,
+  "median_latency_ms": 251.4,
+  "max_latency_ms": 3968.5,
+  "failures": []
+}

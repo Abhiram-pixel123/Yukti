@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #f3f8f8;
+  color: #0f172a;
+}
+
+@keyframes soundwave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-1 {
+  animation: soundwave 0.7s ease-in-out infinite;
+}
+.animate-wave-2 {
+  animation: soundwave 0.55s ease-in-out 0.15s infinite;
+}
+.animate-wave-3 {
+  animation: soundwave 0.8s ease-in-out 0.3s infinite;
+}

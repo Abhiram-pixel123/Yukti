@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: yukti
+      POSTGRES_PASSWORD: yukti_local_password
+      POSTGRES_DB: yukti
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./backend/sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ./backend/sql/002_seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yukti -d yukti"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://yukti:yukti_local_password@db:5432/yukti
+      SHOP_TIMEZONE: Asia/Kolkata
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      FALLBACK_STT_API_KEY: ${FALLBACK_STT_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LIVEKIT_URL: ${LIVEKIT_URL:-}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+      AUDIO_STORAGE_DIR: /app/data/voice-clips
+    volumes:
+      - voice_clips:/app/data/voice-clips
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  voice_clips:

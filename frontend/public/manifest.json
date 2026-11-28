@@ -1,0 +1,9 @@
+{
+  "name": "Yukti — Voice-First Business Assistant",
+  "short_name": "Yukti",
+  "description": "Your Business. Your Voice. Your Intelligence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#059669"
+}
