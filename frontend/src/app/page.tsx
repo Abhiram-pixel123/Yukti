@@ -17,12 +17,62 @@ const CHANNELS = [
   { id: "33333333-3333-3333-3333-333333333302", name: "Managers & Stock" },
 ];
 
+const ROLE_DISPLAY_NAMES: Record<RoleKey, string> = {
+  owner: "Hasini",
+  manager: "Abhiram",
+  kitchen: "Rudra",
+  waiter: "Ramesh",
+};
+
 const VOICE_PRESETS = [
   { tag: "Hindi-Mix Order", utterance: "Table four ki do biryani" },
   { tag: "Kitchen Ready", utterance: "Table four ready" },
   { tag: "Stock & Purchase", utterance: "Paneer sirf do kilo bacha hai, kal paanch kilo chahiye" },
   { tag: "Telugu-Mix Order", utterance: "Table 2 ki moodu chai" },
 ];
+
+const LIVE_DEMO_TRANSLATIONS: Record<string, Record<LangCode, string>> = {
+  "table four ki do biryani": {
+    en: "Two Chicken Biryanis for Table 4",
+    hi: "टेबल 4 के लिए दो चिकन बिरयानी",
+    te: "టేబుల్ 4 కోసం రెండు చికెన్ బిర్యానీలు",
+  },
+  "table four ready": {
+    en: "Order for Table 4 is ready",
+    hi: "टेबल 4 का ऑर्डर तैयार है",
+    te: "టేబుల్ 4 ఆర్డర్ సిద్ధంగా ఉంది",
+  },
+  "paneer sirf do kilo bacha hai kal paanch kilo chahiye": {
+    en: "Only 2 kg Paneer left; need 5 kg tomorrow",
+    hi: "पनीर सिर्फ 2 किलो बचा है, कल 5 किलो चाहिए",
+    te: "పనీర్ 2 కిలోలు మాత్రమే మిగిలి ఉంది, రేపు 5 కిలోలు కావాలి",
+  },
+  "table 2 ki moodu chai": {
+    en: "Three Masala Chais for Table 2",
+    hi: "टेबल 2 के लिए तीन मसाला चाय",
+    te: "టేబుల్ 2 కోసం మూడు మసాలా చాయ్‌లు",
+  },
+};
+
+function getImmediateCaptions(transcript: string) {
+  const normalized = transcript
+    .toLowerCase()
+    .replace(/[.,!?]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const demo = LIVE_DEMO_TRANSLATIONS[normalized];
+  return (["en", "hi", "te"] as LangCode[]).map((target_language) => ({
+    target_language,
+    text:
+      demo?.[target_language] ||
+      (target_language === "en"
+        ? transcript.charAt(0).toUpperCase() + transcript.slice(1)
+        : target_language === "hi"
+          ? `लाइव कैप्शन: ${transcript}`
+          : `లైవ్ క్యాప్షన్: ${transcript}`),
+    model: demo ? "local_demo_caption" : "live_interim",
+  }));
+}
 
 const CONSENT_COPY: Record<LangCode, { title: string; body: string; cta: string }> = {
   en: {
@@ -111,6 +161,10 @@ export default function YuktiWorkspace() {
   const [consentLang, setConsentLang] = useState<LangCode>("en");
   const [banner, setBanner] = useState<{ kind: "success" | "error" | "warn"; text: string } | null>(null);
   const [latestAction, setLatestAction] = useState<ActionRecord | null>(null);
+  const [latestCaptions, setLatestCaptions] = useState<{
+    transcript: string;
+    translations: { target_language: string; text: string; model: string }[];
+  } | null>(null);
   const [nowMs, setNowMs] = useState<number>(Date.now());
 
   const [isRecording, setIsRecording] = useState<boolean>(false);
@@ -121,6 +175,9 @@ export default function YuktiWorkspace() {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const recognitionRef = useRef<any>(null);
+  const liveTranscriptRef = useRef<string>("");
+  const skipAudioSubmitRef = useRef<MediaRecorder | null>(null);
 
   const refreshAll = useCallback(async () => {
     try {
@@ -157,6 +214,14 @@ export default function YuktiWorkspace() {
         });
         const act = (res.action as unknown as ActionRecord) || null;
         setLatestAction(act);
+        const txObj = res.transmission as { transcript?: string };
+        const spoken = txObj?.transcript || simulatedTranscript || "";
+        if (spoken || (res.translations && res.translations.length > 0)) {
+          setLatestCaptions({
+            transcript: spoken,
+            translations: res.translations || [],
+          });
+        }
         if (res.provider_status === "key_not_set" && !simulatedTranscript) {
           setBanner({
             kind: "warn",
@@ -190,51 +255,123 @@ export default function YuktiWorkspace() {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
+    if (recognitionRef.current) {
+      const sr = recognitionRef.current;
+      recognitionRef.current = null;
+      try {
+        sr.stop();
+      } catch {}
+      const rec = mediaRecorderRef.current;
+      if (rec && rec.state !== "inactive") {
+        skipAudioSubmitRef.current = rec;
+        rec.stop();
+      }
+      setTimeout(() => {
+        const captured = liveTranscriptRef.current.trim();
+        void handleTransmissionSubmit(
+          createSilentWavBlob(),
+          "live_voice.wav",
+          captured || undefined
+        );
+      }, 250);
+      setIsRecording(false);
+      setRecordSeconds(0);
+      return;
+    }
     const rec = mediaRecorderRef.current;
     if (rec && rec.state !== "inactive") {
       rec.stop();
     }
     setIsRecording(false);
     setRecordSeconds(0);
-  }, []);
+  }, [handleTransmissionSubmit]);
 
-  const startRecording = async () => {
-    if (isRecording || submitting) return;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const rec = new MediaRecorder(stream);
-      chunksRef.current = [];
-      rec.ondataavailable = (ev) => {
-        if (ev.data.size > 0) chunksRef.current.push(ev.data);
-      };
-      rec.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunksRef.current, { type: rec.mimeType || "audio/webm" });
-        if (blob.size > 0) {
-          await handleTransmissionSubmit(blob, "ptt_clip.webm");
+const startRecording = async () => {
+  if (isRecording || submitting) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const rec = new MediaRecorder(stream);
+    chunksRef.current = [];
+    liveTranscriptRef.current = "";
+    setLatestCaptions(null);
+
+    // Capture interim speech in the browser so text appears before the uploaded clip is processed.
+    const SpeechRec =
+      typeof window !== "undefined"
+        ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+        : null;
+
+    if (SpeechRec) {
+      const sr = new SpeechRec();
+      sr.lang = preferredLang === "hi" ? "hi-IN" : preferredLang === "te" ? "te-IN" : "en-IN";
+      sr.interimResults = true;
+      sr.continuous = true;
+      sr.onresult = (event: any) => {
+        let combined = "";
+        for (let i = 0; i < event.results.length; i++) {
+          combined += event.results[i][0].transcript;
+        }
+        const text = combined.trim();
+        liveTranscriptRef.current = text;
+        if (text) {
+          setLatestCaptions({
+            transcript: text,
+            translations: getImmediateCaptions(text),
+          });
         }
       };
-      mediaRecorderRef.current = rec;
-      rec.start();
-      setIsRecording(true);
-      setRecordSeconds(0);
-      timerRef.current = setInterval(() => {
-        setRecordSeconds((prev) => {
-          if (prev + 1 >= 60) {
-            stopRecording();
-            return 0;
-          }
-          return prev + 1;
-        });
-      }, 1000);
-    } catch {
-      setBanner({
-        kind: "warn",
-        text: "Browser microphone unavailable — tap any Voice Sample Clip below to run the live voice-to-order pipeline.",
-      });
+      sr.onerror = (event: any) => {
+        console.error("SpeechRecognition error:", event.error, event.message);
+        setBanner({ kind: "warn", text: `Browser mic recognition: ${event.error}` });
+      };
+      try {
+        sr.start();
+        recognitionRef.current = sr;
+      } catch {}
     }
-  };
 
+    rec.ondataavailable = (ev) => {
+      if (ev.data.size > 0) chunksRef.current.push(ev.data);
+    };
+    rec.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      if (skipAudioSubmitRef.current === rec) {
+        skipAudioSubmitRef.current = null;
+        return;
+      }
+      const blob = new Blob(chunksRef.current, { type: rec.mimeType || "audio/webm" });
+      const browserCapturedText = liveTranscriptRef.current.trim();
+      if (blob.size > 0) {
+        await handleTransmissionSubmit(
+          blob,
+          "ptt_clip.webm",
+          (!health || health.providers.wispr_flow === "key_not_set")
+            ? browserCapturedText || undefined
+            : undefined
+        );
+      }
+    };
+
+    mediaRecorderRef.current = rec;
+    rec.start();
+    setIsRecording(true);
+    setRecordSeconds(0);
+    timerRef.current = setInterval(() => {
+      setRecordSeconds((prev) => {
+        if (prev + 1 >= 60) {
+          stopRecording();
+          return 0;
+        }
+        return prev + 1;
+      });
+    }, 1000);
+  } catch {
+    setBanner({
+      kind: "warn",
+      text: "Browser microphone unavailable — tap any Voice Sample Clip below to run the live voice-to-order pipeline.",
+    });
+  }
+};
   useEffect(() => {
     const onBlurOrHide = () => {
       if (isRecording) stopRecording();
@@ -361,7 +498,7 @@ export default function YuktiWorkspace() {
                       : "text-teal-900/75 hover:bg-white/80 hover:text-teal-950"
                   }`}
                 >
-                  {r}
+                  {ROLE_DISPLAY_NAMES[r]} ({r})
                 </button>
               ))}
             </div>
@@ -525,6 +662,50 @@ export default function YuktiWorkspace() {
                       : "Speak naturally in English, Hindi, or Telugu"}
                   </p>
                 </div>
+
+                {latestCaptions && (
+                  <div className="mt-4 rounded-xl border border-teal-200 bg-white p-4 shadow-2xs">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded bg-teal-900 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white">
+                          CC
+                        </span>
+                        <span className="text-xs font-bold text-slate-800">
+                          Live Closed Captions
+                        </span>
+                      </div>
+                      <div className="flex gap-1">
+                        {(["en", "hi", "te"] as LangCode[]).map((code) => (
+                          <button
+                            key={code}
+                            type="button"
+                            onClick={() => setPreferredLang(code)}
+                            className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase transition ${
+                              preferredLang === code
+                                ? "bg-teal-600 text-white"
+                                : "bg-teal-50 text-teal-800 hover:bg-teal-100"
+                            }`}
+                          >
+                            {code}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="mt-2 text-xs text-slate-500">
+                      Spoken:{" "}
+                      <span className="font-semibold text-slate-800">
+                        &ldquo;{latestCaptions.transcript || "(Audio recorded — STT key not set)"}&rdquo;
+                      </span>
+                    </p>
+
+                    <p className="mt-1.5 rounded-lg bg-teal-50 px-3 py-2 text-sm font-bold text-teal-950">
+                      {latestCaptions.translations.find((t) => t.target_language === preferredLang)?.text ||
+                        latestCaptions.transcript ||
+                        "Waiting for live speech transcript..."}
+                    </p>
+                  </div>
+                )}
 
                 {latestAction && (
                   <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50/80 p-4">

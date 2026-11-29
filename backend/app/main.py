@@ -1,3 +1,4 @@
+import asyncio
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import json
@@ -160,11 +161,16 @@ async def create_transmission(
     clip_path.write_bytes(wav_bytes)
     expires_at = datetime.now(timezone.utc) + timedelta(hours=24)
 
-    extracted, _ = await extract_action_from_transcript(transcript, products) if transcript else (None, "key_not_set")
-    translations = []
-    for lang in ("en", "hi", "te"):
-        t_text, t_model = await translate_caption(transcript, lang)
-        translations.append({"target_language": lang, "text": t_text, "model": t_model})
+    (extracted, llm_model), en_res, hi_res, te_res = await asyncio.gather(
+        extract_action_from_transcript(transcript, products),
+        translate_caption(transcript, "en"),
+        translate_caption(transcript, "hi"),
+        translate_caption(transcript, "te"),
+    )
+    translations = [
+        {"target_language": lang, "text": result[0], "model": result[1]}
+        for lang, result in zip(("en", "hi", "te"), (en_res, hi_res, te_res))
+    ]
 
     with get_conn() as conn:
         with conn.transaction():

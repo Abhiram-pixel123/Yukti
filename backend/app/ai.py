@@ -20,6 +20,29 @@ WORD_NUMBERS = {
     "ten": "10", "das": "10", "padi": "10",
 }
 
+DEMO_TRANSLATIONS: dict[str, dict[str, str]] = {
+    "table four ki do biryani": {
+        "en": "Two Chicken Biryanis for Table 4",
+        "hi": "टेबल 4 के लिए दो चिकन बिरयानी",
+        "te": "టేబుల్ 4 కోసం రెండు చికెన్ బిర్యానీలు",
+    },
+    "table four ready": {
+        "en": "Order for Table 4 is ready",
+        "hi": "टेबल 4 का ऑर्डर तैयार है",
+        "te": "టేబుల్ 4 ఆర్డర్ సిద్ధంగా ఉంది",
+    },
+    "paneer sirf do kilo bacha hai, kal paanch kilo chahiye": {
+        "en": "Only 2 kg Paneer left; need 5 kg tomorrow",
+        "hi": "पनीर सिर्फ 2 किलो बचा है, कल 5 किलो चाहिए",
+        "te": "పనీర్ 2 కిలోలు మాత్రమే మిగిలి ఉంది, రేపు 5 కిలోలు కావాలి",
+    },
+    "table 2 ki moodu chai": {
+        "en": "Three Masala Chais for Table 2",
+        "hi": "टेबल 2 के लिए तीन मसाला चाय",
+        "te": "టేబుల్ 2 కోసం మూడు మసాలా చాయ్‌లు",
+    },
+}
+
 def _extract_number(text: str, exclude: str | None = None) -> str | None:
     cleaned = text.lower()
     if exclude:
@@ -36,7 +59,6 @@ def rule_based_fallback_extract(transcript: str, products: list[dict]) -> Extrac
     """Deterministic zero-key parser so local Docker builds demonstrate the full action pipeline."""
     low = transcript.strip().lower()
 
-    # Match product from catalog
     matched_prod = None
     for p in products:
         candidates = [p["name"].lower()] + [a.lower() for a in (p.get("aliases") or [])]
@@ -44,7 +66,6 @@ def rule_based_fallback_extract(transcript: str, products: list[dict]) -> Extrac
             matched_prod = p
             break
 
-    # Match table number
     table_label = None
     tm = re.search(r"\btable\s*(\d+|one|two|three|four|five|six|ek|do|teen|char|paanch|okati|rendu|moodu|naalugu|aidu)\b", low)
     if tm:
@@ -68,7 +89,6 @@ def rule_based_fallback_extract(transcript: str, products: list[dict]) -> Extrac
 
     # 2. Purchase request ("chahiye / kaavali / order / need ... kg/kilo")
     if matched_prod and any(k in low for k in ("chahiye", "kaavali", "need", "purchase", "mangwa", "kavali")):
-        # Look for needed quantity after 'kal'/'tomorrow' or second number
         nums = re.findall(r"\b(\d+|one|two|three|four|five|six|ten|ek|do|teen|char|paanch|okati|rendu|moodu|naalugu|aidu|padi)\b", low)
         mapped = [WORD_NUMBERS.get(n, n) for n in nums]
         qty = mapped[-1] if mapped else None
@@ -143,12 +163,24 @@ async def extract_action_from_transcript(transcript: str, products: list[dict]) 
         parsed = ExtractedAction.model_validate_json(raw)
         return (parsed, "gpt-4o-mini")
 
-async def translate_caption(transcript: str, target_lang: str) -> tuple[str, str]:
+def translate_caption_local(transcript: str, target_lang: str) -> tuple[str, str]:
     if not transcript:
         return ("", "none")
-    if not settings.llm_api_key:
-        return (f"[Key not set - {target_lang.upper()}] {transcript}", "key_not_set")
+    cleaned = transcript.strip()
+    preset = DEMO_TRANSLATIONS.get(cleaned.lower())
+    if preset and target_lang in preset:
+        return (preset[target_lang], "local_demo_caption")
+    if target_lang == "en":
+        return (cleaned.capitalize(), "local_live_caption")
+    if target_lang == "hi":
+        return (f"लाइव कैप्शन: {cleaned}", "local_live_caption")
+    if target_lang == "te":
+        return (f"లైవ్ క్యాప్షన్: {cleaned}", "local_live_caption")
+    return (cleaned, "local_live_caption")
 
+async def translate_caption(transcript: str, target_lang: str) -> tuple[str, str]:
+    if not transcript or not settings.llm_api_key:
+        return translate_caption_local(transcript, target_lang)
     lang_names = {"en": "English", "hi": "Hindi", "te": "Telugu"}
     async with httpx.AsyncClient(timeout=15.0) as client:
         resp = await client.post(

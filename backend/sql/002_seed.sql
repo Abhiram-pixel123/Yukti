@@ -14,10 +14,10 @@ INSERT INTO shop_roles (shop_id, key, label, permissions) VALUES
 ('11111111-1111-1111-1111-111111111111', 'waiter', 'Waiter', ARRAY['order:create', 'order:update', 'order:mark_paid']);
 
 INSERT INTO profiles (user_id, shop_id, role_key, name, email, preferred_language, consent_version, consent_accepted_at) VALUES
-('22222222-2222-2222-2222-222222222201', '11111111-1111-1111-1111-111111111111', 'owner', 'Abhiram (Owner)', 'owner@yukti.local', 'en', 'v1', NOW()),
-('22222222-2222-2222-2222-222222222202', '11111111-1111-1111-1111-111111111111', 'manager', 'Hasini (Manager)', 'manager@yukti.local', 'te', 'v1', NOW()),
-('22222222-2222-2222-2222-222222222203', '11111111-1111-1111-1111-111111111111', 'kitchen', 'Ravi (Kitchen)', 'kitchen@yukti.local', 'hi', 'v1', NOW()),
-('22222222-2222-2222-2222-222222222204', '11111111-1111-1111-1111-111111111111', 'waiter', 'Kiran (Waiter)', 'waiter@yukti.local', 'te', NULL, NULL);
+('22222222-2222-2222-2222-222222222201', '11111111-1111-1111-1111-111111111111', 'owner', 'Hasini', 'owner@yukti.local', 'en', 'v1', NOW()),
+('22222222-2222-2222-2222-222222222202', '11111111-1111-1111-1111-111111111111', 'manager', 'Abhiram', 'manager@yukti.local', 'te', 'v1', NOW()),
+('22222222-2222-2222-2222-222222222203', '11111111-1111-1111-1111-111111111111', 'kitchen', 'Rudra', 'kitchen@yukti.local', 'hi', 'v1', NOW()),
+('22222222-2222-2222-2222-222222222204', '11111111-1111-1111-1111-111111111111', 'waiter', 'Ramesh', 'waiter@yukti.local', 'te', NULL, NULL);
 
 INSERT INTO channels (id, shop_id, name) VALUES
 ('33333333-3333-3333-3333-333333333301', '11111111-1111-1111-1111-111111111111', 'Counter ↔ Kitchen'),
