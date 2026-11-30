@@ -1,8 +1,10 @@
 FROM node:20-alpine
 
 WORKDIR /app
-ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
-ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
+# BACKEND_URL is consumed at *runtime* by Next.js rewrites (not baked in).
+# Set it in Railway → frontend service → environment variables.
+ARG BACKEND_URL=http://localhost:8000
+ENV BACKEND_URL=$BACKEND_URL
 COPY package.json ./
 RUN npm install
 

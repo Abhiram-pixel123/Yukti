@@ -6,7 +6,8 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "test:audio": "node scripts/test-audio.cjs"
+    "test:audio": "node scripts/test-audio.cjs",
+    "test:proxy": "node tests/test-proxy.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.83.0",

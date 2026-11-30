@@ -1,6 +1,10 @@
 import { CurrentUser, DashboardSummary, HealthResponse, RoleKey, TeamResponse, VoiceDiagnostics } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+// In production the Next.js server proxies /api/backend/* to the backend,
+// so the browser always uses the same origin — no cross-site cookie issues.
+// In local dev, next.config.mjs reads BACKEND_URL from .env.local and
+// rewrites the same /api/backend/* path to http://localhost:8000.
+const API_BASE = "/api/backend";
 
 function makeIdempotencyKey(): string {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
