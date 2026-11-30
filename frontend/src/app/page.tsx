@@ -24,7 +24,7 @@ import { ActionRecord, CurrentUser, DashboardSummary, LangCode, RoleKey, TeamInv
 import { AuthPanel } from "@/components/AuthPanel";
 import { PaymentPanel } from "@/components/PaymentPanel";
 import { VoiceCommandPanel } from "@/components/VoiceCommandPanel";
-import { encodePcmWav, measurePcmPeak, measurePcmRms } from "@/lib/audio";
+import { encodePcmWav, isVoiceActivityBlock, measurePcmPeak } from "@/lib/audio";
 import { formatLocalizedDate, makeUiMessage, renderUiMessage, useI18n, type TranslationKey, type UiMessage } from "@/lib/i18n";
 
 const CHANNELS = [
@@ -947,7 +947,7 @@ function YuktiDashboard({
           const sampleChunk = new Float32Array(input);
           pcmChunksRef.current.push(sampleChunk);
           const now = performance.now();
-          if (measurePcmRms(sampleChunk) >= 0.012) {
+          if (isVoiceActivityBlock(sampleChunk)) {
             speechActivityBlocksRef.current += 1;
             if (speechActivityBlocksRef.current >= 3) {
               speechDetectedRef.current = true;

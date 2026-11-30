@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { encodePcmWav, measurePcmPeak, measurePcmRms } from "../src/lib/audio";
+import { encodePcmWav, isVoiceActivityBlock, measurePcmPeak, measurePcmRms } from "../src/lib/audio";
 
 test("encodes microphone PCM as a valid mono 16-bit WAV", async () => {
   const blob = encodePcmWav([new Float32Array([-1, 0, 0.5]), new Float32Array([1])], 16000);
@@ -32,4 +32,9 @@ test("rejects empty PCM and invalid sample rates", () => {
   assert.throws(() => encodePcmWav([new Float32Array([0.1])], 0), /sample rate is invalid/);
   assert.throws(() => encodePcmWav([new Float32Array([Number.NaN])], 16000), /invalid samples/);
   assert.equal(measurePcmPeak([]), 0);
+});
+
+test("detects speech blocks from lower-level laptop microphones", () => {
+  assert.equal(isVoiceActivityBlock(new Float32Array([0.006, -0.006])), true);
+  assert.equal(isVoiceActivityBlock(new Float32Array([0.003, -0.003])), false);
 });

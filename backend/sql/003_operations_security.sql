@@ -69,6 +69,7 @@ BEGIN
 END
 $$;
 
+DROP POLICY IF EXISTS tenant_shop_access ON shops;
 CREATE POLICY tenant_shop_access ON shops
     USING (id::text = current_setting('app.shop_id', true))
     WITH CHECK (
@@ -78,10 +79,12 @@ CREATE POLICY tenant_shop_access ON shops
         ))
     );
 
+DROP POLICY IF EXISTS tenant_shop_roles_access ON shop_roles;
 CREATE POLICY tenant_shop_roles_access ON shop_roles
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_profiles_access ON profiles;
 CREATE POLICY tenant_profiles_access ON profiles
     USING (shop_id::text = current_setting('app.shop_id', true)
         OR user_id::text = current_setting('app.user_id', true)
@@ -89,71 +92,88 @@ CREATE POLICY tenant_profiles_access ON profiles
     WITH CHECK (user_id::text = current_setting('app.user_id', true)
         AND shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_channels_access ON channels;
 CREATE POLICY tenant_channels_access ON channels
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_channel_members_access ON channel_members;
 CREATE POLICY tenant_channel_members_access ON channel_members
     USING (EXISTS (SELECT 1 FROM channels c WHERE c.id = channel_id AND c.shop_id::text = current_setting('app.shop_id', true)))
     WITH CHECK (EXISTS (SELECT 1 FROM channels c WHERE c.id = channel_id AND c.shop_id::text = current_setting('app.shop_id', true)));
 
+DROP POLICY IF EXISTS tenant_transmissions_access ON transmissions;
 CREATE POLICY tenant_transmissions_access ON transmissions
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS maintenance_transmissions_access ON transmissions;
 CREATE POLICY maintenance_transmissions_access ON transmissions
     USING (current_setting('app.maintenance', true) = 'true')
     WITH CHECK (current_setting('app.maintenance', true) = 'true');
 
+DROP POLICY IF EXISTS tenant_translations_access ON transmission_translations;
 CREATE POLICY tenant_translations_access ON transmission_translations
     USING (EXISTS (SELECT 1 FROM transmissions t WHERE t.id = transmission_id AND t.shop_id::text = current_setting('app.shop_id', true)))
     WITH CHECK (EXISTS (SELECT 1 FROM transmissions t WHERE t.id = transmission_id AND t.shop_id::text = current_setting('app.shop_id', true)));
 
+DROP POLICY IF EXISTS tenant_actions_access ON actions;
 CREATE POLICY tenant_actions_access ON actions
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_products_access ON products;
 CREATE POLICY tenant_products_access ON products
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_orders_access ON orders;
 CREATE POLICY tenant_orders_access ON orders
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_order_items_access ON order_items;
 CREATE POLICY tenant_order_items_access ON order_items
     USING (EXISTS (SELECT 1 FROM orders o WHERE o.id = order_id AND o.shop_id::text = current_setting('app.shop_id', true)))
     WITH CHECK (EXISTS (SELECT 1 FROM orders o WHERE o.id = order_id AND o.shop_id::text = current_setting('app.shop_id', true)));
 
+DROP POLICY IF EXISTS tenant_purchase_requests_access ON purchase_requests;
 CREATE POLICY tenant_purchase_requests_access ON purchase_requests
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_financial_entries_access ON financial_entries;
 CREATE POLICY tenant_financial_entries_access ON financial_entries
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_audit_access ON audit_log;
 CREATE POLICY tenant_audit_access ON audit_log
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS maintenance_audit_access ON audit_log;
 CREATE POLICY maintenance_audit_access ON audit_log
     USING (current_setting('app.maintenance', true) = 'true')
     WITH CHECK (current_setting('app.maintenance', true) = 'true');
 
+DROP POLICY IF EXISTS tenant_idempotency_access ON idempotency_keys;
 CREATE POLICY tenant_idempotency_access ON idempotency_keys
     USING (shop_id::text = current_setting('app.shop_id', true) AND user_id::text = current_setting('app.user_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true) AND user_id::text = current_setting('app.user_id', true));
 
+DROP POLICY IF EXISTS tenant_invites_access ON restaurant_invites;
 CREATE POLICY tenant_invites_access ON restaurant_invites
     USING (shop_id::text = current_setting('app.shop_id', true)
         OR code_hash = current_setting('app.invite_hash', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_payments_access ON payments;
 CREATE POLICY tenant_payments_access ON payments
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));
 
+DROP POLICY IF EXISTS tenant_product_ingredients_access ON product_ingredients;
 CREATE POLICY tenant_product_ingredients_access ON product_ingredients
     USING (shop_id::text = current_setting('app.shop_id', true))
     WITH CHECK (shop_id::text = current_setting('app.shop_id', true));

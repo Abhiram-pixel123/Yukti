@@ -1,3 +1,5 @@
+const VOICE_ACTIVITY_RMS_THRESHOLD = 0.004;
+
 export function measurePcmPeak(chunks: readonly Float32Array[]): number {
   let peak = 0;
   for (const chunk of chunks) {
@@ -19,6 +21,10 @@ export function measurePcmRms(samples: Float32Array): number {
     sumSquares += sample * sample;
   }
   return Math.sqrt(sumSquares / samples.length);
+}
+
+export function isVoiceActivityBlock(samples: Float32Array): boolean {
+  return measurePcmRms(samples) >= VOICE_ACTIVITY_RMS_THRESHOLD;
 }
 
 export function encodePcmWav(chunks: readonly Float32Array[], sampleRate: number): Blob {
