@@ -1119,3 +1119,74 @@ def test_local_whisper_stt_and_waiter_to_kitchen_workflow(monkeypatch, request):
     )
     assert r_ready.status_code == 200
     assert r_ready.json()["order"]["status"] == "ready"
+
+
+def test_demo_login_cookie_attributes_for_proxy_https_and_http():
+    from app.db import get_conn
+    from app.main import _cleanup_expired_demo_workspaces
+    from app.security import DEMO_SESSION_COOKIE_NAME, get_current_user
+    from app.tenant_context import request_maintenance
+
+    role_override = app.dependency_overrides.pop(get_current_user, None)
+    demo_shop_ids: list[str] = []
+    client_ip = f"10.0.0.{uuid.uuid4().int % 200 + 20}"
+    try:
+        http_client = TestClient(app)
+        http_login = http_client.post("/demo/login", headers={"X-Forwarded-For": client_ip})
+        assert http_login.status_code == 200, http_login.text
+        http_cookie = http_login.headers.get("set-cookie", "")
+        assert "yukti_demo_session=" in http_cookie
+        assert "HttpOnly" in http_cookie
+        assert "SameSite=lax" in http_cookie
+        assert "Secure" not in http_cookie
+        me_http = http_client.get("/auth/me")
+        assert me_http.status_code == 200, me_http.text
+        demo_shop_ids.append(me_http.json()["shop_id"])
+
+        https_client = TestClient(app)
+        https_login = https_client.post(
+            "/demo/login",
+            headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": client_ip},
+        )
+        assert https_login.status_code == 200, https_login.text
+        https_cookie = https_login.headers.get("set-cookie", "")
+        assert "yukti_demo_session=" in https_cookie
+        assert "HttpOnly" in https_cookie
+        assert "SameSite=none" in https_cookie
+        assert "Secure" in https_cookie
+
+        cookie_val = https_login.cookies.get(DEMO_SESSION_COOKIE_NAME)
+        assert cookie_val
+        me_https = https_client.get("/auth/me", cookies={DEMO_SESSION_COOKIE_NAME: cookie_val})
+        assert me_https.status_code == 200, me_https.text
+        assert me_https.json()["is_demo"] is True
+        demo_shop_ids.append(me_https.json()["shop_id"])
+
+        https_logout = https_client.post(
+            "/auth/logout",
+            headers={"X-Forwarded-Proto": "https"},
+            cookies={DEMO_SESSION_COOKIE_NAME: cookie_val},
+        )
+        assert https_logout.status_code == 200
+        clear_cookie = https_logout.headers.get("set-cookie", "")
+        assert "yukti_demo_session=" in clear_cookie
+        assert "SameSite=none" in clear_cookie
+        assert "Secure" in clear_cookie
+    finally:
+        if role_override is not None:
+            app.dependency_overrides[get_current_user] = role_override
+        if demo_shop_ids:
+            maintenance_context = request_maintenance.set(True)
+            try:
+                with get_conn() as conn:
+                    with conn.transaction():
+                        with conn.cursor() as cur:
+                            cur.execute(
+                                """UPDATE demo_sessions
+                                   SET revoked_at = COALESCE(revoked_at, NOW())
+                                   WHERE shop_id = ANY(%s::uuid[])""",
+                                (demo_shop_ids,),
+                            )
+                            _cleanup_expired_demo_workspaces(cur)
+            finally:
+                request_maintenance.reset(maintenance_context)

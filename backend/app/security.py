@@ -105,33 +105,63 @@ def set_invite_context(code_hash: str) -> None:
     request_invite_hash.set(code_hash)
 
 
-def set_session_cookie(response: Response, request: Request, token: str) -> None:
+def _is_https_request(request: Request) -> bool:
+    forwarded_proto = request.headers.get("x-forwarded-proto", "")
+    first_proto = forwarded_proto.split(",")[0].strip().lower() if forwarded_proto else ""
+    return request.url.scheme == "https" or first_proto == "https"
+
+
+def _cookie_security_params(request: Request) -> tuple[bool, str]:
+    is_https = _is_https_request(request)
+    # Cross-site Railway frontend/backend domains require SameSite=None + Secure over HTTPS.
+    return (True, "none") if is_https else (False, "lax")
+
+
+def clear_demo_session_cookie(response: Response, request: Request) -> None:
+    secure, samesite = _cookie_security_params(request)
     response.delete_cookie(
         key=DEMO_SESSION_COOKIE_NAME,
         path="/",
-        secure=request.url.scheme == "https",
+        secure=secure,
         httponly=True,
-        samesite="lax",
+        samesite=samesite,
     )
+
+
+def clear_session_cookie(response: Response, request: Request) -> None:
+    secure, samesite = _cookie_security_params(request)
+    response.delete_cookie(
+        key=SESSION_COOKIE_NAME,
+        path="/",
+        secure=secure,
+        httponly=True,
+        samesite=samesite,
+    )
+
+
+def set_session_cookie(response: Response, request: Request, token: str) -> None:
+    secure, samesite = _cookie_security_params(request)
+    clear_demo_session_cookie(response, request)
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=token,
         max_age=int(SESSION_TTL.total_seconds()),
         httponly=True,
-        secure=request.url.scheme == "https",
-        samesite="lax",
+        secure=secure,
+        samesite=samesite,
         path="/",
     )
 
 
 def set_demo_session_cookie(response: Response, request: Request, token: str) -> None:
+    secure, samesite = _cookie_security_params(request)
     response.set_cookie(
         key=DEMO_SESSION_COOKIE_NAME,
         value=token,
         max_age=int(DEMO_SESSION_TTL.total_seconds()),
         httponly=True,
-        secure=request.url.scheme == "https",
-        samesite="lax",
+        secure=secure,
+        samesite=samesite,
         path="/",
     )
 

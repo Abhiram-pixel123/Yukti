@@ -20,7 +20,7 @@ from app.ai import build_voice_diagnostics, extract_action_from_transcript, tran
 from app.config import settings
 from app.db import get_conn
 from app.schemas import AuthActivateRequest, AuthLoginRequest, AuthRegisterRequest, ConsentRequest, DemoRoleSwitchRequest, InviteCreateRequest, LiveKitTokenRequest, OrderStatusRequest, PaymentRequest, RecipeUpdateRequest, StockUpdateRequest
-from app.security import DEMO_SESSION_COOKIE_NAME, DEMO_SESSION_TTL, SESSION_COOKIE_NAME, create_session, get_current_user, hash_password, hash_request, require_consent, require_permission, set_demo_session_cookie, set_invite_context, set_session_cookie, verify_password_or_dummy, write_audit
+from app.security import DEMO_SESSION_COOKIE_NAME, DEMO_SESSION_TTL, SESSION_COOKIE_NAME, clear_demo_session_cookie, clear_session_cookie, create_session, get_current_user, hash_password, hash_request, require_consent, require_permission, set_demo_session_cookie, set_invite_context, set_session_cookie, verify_password_or_dummy, write_audit
 from app.services import apply_extracted_action, round_money, shop_today_date
 from app.speech import check_wav_duration_seconds, normalize_to_wav_16k, transcribe_audio
 from app.tenant_context import request_invite_hash, request_maintenance, request_session_hash, request_shop_id, request_user_email, request_user_id
@@ -725,21 +725,9 @@ def logout(request: Request, response: Response, user: dict = Depends(get_curren
                         _cleanup_expired_demo_workspaces(cur)
         finally:
             request_maintenance.reset(maintenance_token)
-        response.delete_cookie(
-            key=DEMO_SESSION_COOKIE_NAME,
-            path="/",
-            secure=request.url.scheme == "https",
-            httponly=True,
-            samesite="lax",
-        )
+        clear_demo_session_cookie(response, request)
         return {"ok": True}
-    response.delete_cookie(
-        key=SESSION_COOKIE_NAME,
-        path="/",
-        secure=request.url.scheme == "https",
-        httponly=True,
-        samesite="lax",
-    )
+    clear_session_cookie(response, request)
     return {"ok": True}
 
 
