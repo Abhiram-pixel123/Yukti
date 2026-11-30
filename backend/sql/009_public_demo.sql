@@ -61,6 +61,12 @@ CREATE POLICY demo_shops_maintenance_delete ON shops
         AND config ->> 'public_demo' = 'true'
     );
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON demo_sessions TO yukti_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON demo_login_attempts TO yukti_app;
-GRANT USAGE, SELECT ON SEQUENCE demo_login_attempts_id_seq TO yukti_app;
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'yukti_app') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON demo_sessions TO yukti_app;
+        GRANT SELECT, INSERT, UPDATE, DELETE ON demo_login_attempts TO yukti_app;
+        GRANT USAGE, SELECT ON SEQUENCE demo_login_attempts_id_seq TO yukti_app;
+    END IF;
+END
+$$;

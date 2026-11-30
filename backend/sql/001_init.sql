@@ -1,6 +1,6 @@
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
-CREATE TABLE shops (
+CREATE TABLE IF NOT EXISTS shops (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
     business_type TEXT NOT NULL DEFAULT 'restaurant',
@@ -9,7 +9,7 @@ CREATE TABLE shops (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE shop_roles (
+CREATE TABLE IF NOT EXISTS shop_roles (
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     key TEXT NOT NULL,
     label TEXT NOT NULL,
@@ -17,7 +17,7 @@ CREATE TABLE shop_roles (
     PRIMARY KEY (shop_id, key)
 );
 
-CREATE TABLE profiles (
+CREATE TABLE IF NOT EXISTS profiles (
     user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     role_key TEXT NOT NULL,
@@ -31,20 +31,20 @@ CREATE TABLE profiles (
     FOREIGN KEY (shop_id, role_key) REFERENCES shop_roles(shop_id, key)
 );
 
-CREATE TABLE channels (
+CREATE TABLE IF NOT EXISTS channels (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE channel_members (
+CREATE TABLE IF NOT EXISTS channel_members (
     channel_id UUID NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES profiles(user_id) ON DELETE CASCADE,
     PRIMARY KEY (channel_id, user_id)
 );
 
-CREATE TABLE transmissions (
+CREATE TABLE IF NOT EXISTS transmissions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     channel_id UUID NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
@@ -59,7 +59,7 @@ CREATE TABLE transmissions (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE transmission_translations (
+CREATE TABLE IF NOT EXISTS transmission_translations (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     transmission_id UUID NOT NULL REFERENCES transmissions(id) ON DELETE CASCADE,
     target_language TEXT NOT NULL,
@@ -70,7 +70,7 @@ CREATE TABLE transmission_translations (
     UNIQUE (transmission_id, target_language)
 );
 
-CREATE TABLE actions (
+CREATE TABLE IF NOT EXISTS actions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     transmission_id UUID REFERENCES transmissions(id) ON DELETE SET NULL,
@@ -83,7 +83,7 @@ CREATE TABLE actions (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE products (
+CREATE TABLE IF NOT EXISTS products (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
@@ -96,7 +96,7 @@ CREATE TABLE products (
     is_sample BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-CREATE TABLE orders (
+CREATE TABLE IF NOT EXISTS orders (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     reference_label TEXT NOT NULL,
@@ -106,7 +106,7 @@ CREATE TABLE orders (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE order_items (
+CREATE TABLE IF NOT EXISTS order_items (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
     product_id UUID NOT NULL REFERENCES products(id),
@@ -114,7 +114,7 @@ CREATE TABLE order_items (
     unit_price NUMERIC(12,2) NOT NULL
 );
 
-CREATE TABLE purchase_requests (
+CREATE TABLE IF NOT EXISTS purchase_requests (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     action_id UUID REFERENCES actions(id) ON DELETE SET NULL,
@@ -125,7 +125,7 @@ CREATE TABLE purchase_requests (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE financial_entries (
+CREATE TABLE IF NOT EXISTS financial_entries (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     kind TEXT NOT NULL CHECK (kind IN ('sale', 'expense')),
@@ -141,7 +141,7 @@ CREATE TABLE financial_entries (
     UNIQUE (source_type, source_id)
 );
 
-CREATE TABLE audit_log (
+CREATE TABLE IF NOT EXISTS audit_log (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     actor_id UUID REFERENCES profiles(user_id),
@@ -150,7 +150,7 @@ CREATE TABLE audit_log (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE idempotency_keys (
+CREATE TABLE IF NOT EXISTS idempotency_keys (
     key TEXT NOT NULL,
     shop_id UUID NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES profiles(user_id) ON DELETE CASCADE,

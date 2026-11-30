@@ -39,14 +39,29 @@ CREATE INDEX IF NOT EXISTS products_shop_name_idx ON products(shop_id, name);
 CREATE INDEX IF NOT EXISTS transmissions_shop_created_idx ON transmissions(shop_id, created_at DESC);
 
 DO $$
+DECLARE
+    app_pwd text := current_setting('app.yukti_app_password', true);
 BEGIN
+    IF app_pwd IS NULL OR app_pwd = '' THEN
+        app_pwd := 'yukti_app_local_password';
+    END IF;
+
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'yukti_app') THEN
-        CREATE ROLE yukti_app LOGIN PASSWORD 'yukti_app_local_password';
+        EXECUTE format('CREATE ROLE yukti_app LOGIN PASSWORD %L', app_pwd);
+    ELSE
+        IF current_setting('app.yukti_app_password', true) IS NOT NULL AND current_setting('app.yukti_app_password', true) <> '' THEN
+            EXECUTE format('ALTER ROLE yukti_app WITH PASSWORD %L', app_pwd);
+        END IF;
     END IF;
 END
 $$;
 
-GRANT CONNECT ON DATABASE yukti TO yukti_app;
+DO $$
+BEGIN
+    EXECUTE format('GRANT CONNECT ON DATABASE %I TO yukti_app', current_database());
+END
+$$;
+
 GRANT USAGE ON SCHEMA public TO yukti_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO yukti_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO yukti_app;

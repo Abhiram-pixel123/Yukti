@@ -10,7 +10,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app ./app
 COPY backend/tests ./tests
 COPY backend/eval ./eval
+COPY backend/sql ./sql
+COPY backend/migrate.py ./migrate.py
+COPY backend/entrypoint.sh ./entrypoint.sh
 COPY speech_dataset ./speech_dataset
-RUN mkdir -p /app/data/voice-clips
+RUN mkdir -p /app/data/voice-clips && chmod +x /app/entrypoint.sh
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["/app/entrypoint.sh"]
