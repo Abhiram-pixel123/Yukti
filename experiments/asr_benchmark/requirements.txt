@@ -1,0 +1,7 @@
+torch>=2.4,<3
+transformers>=4.45,<5
+huggingface_hub>=0.26
+sentencepiece>=0.2
+soundfile>=0.12
+psutil>=5.9
+requests>=2.31

@@ -10,19 +10,63 @@ services:
     volumes:
       - ./backend/sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
       - ./backend/sql/002_seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+      - ./backend/sql/003_operations_security.sql:/docker-entrypoint-initdb.d/003_operations_security.sql:ro
+      - ./backend/sql/004_orders_metadata.sql:/docker-entrypoint-initdb.d/004_orders_metadata.sql:ro
+      - ./backend/sql/006_employee_invitations.sql:/docker-entrypoint-initdb.d/006_employee_invitations.sql:ro
+      - ./backend/sql/006_employee_invitations.sql:/docker-entrypoint-initdb.d/006_employee_invitations.sql:ro
+      - ./backend/sql/007_local_auth.sql:/docker-entrypoint-initdb.d/007_local_auth.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U yukti -d yukti"]
       interval: 3s
       timeout: 3s
       retries: 10
 
+  auth-migrate:
+    image: postgres:16-alpine
+    environment:
+      PGPASSWORD: yukti_local_password
+    entrypoint: ["psql"]
+    command: ["-v", "ON_ERROR_STOP=1", "-h", "db", "-U", "yukti", "-d", "yukti", "-f", "/migrations/007_local_auth.sql", "-f", "/migrations/008_local_registration_rls.sql", "-f", "/migrations/009_public_demo.sql"]
+    volumes:
+      - ./backend/sql/007_local_auth.sql:/migrations/007_local_auth.sql:ro
+      - ./backend/sql/008_local_registration_rls.sql:/migrations/008_local_registration_rls.sql:ro
+      - ./backend/sql/009_public_demo.sql:/migrations/009_public_demo.sql:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  whisper:
+    image: ghcr.io/ggml-org/whisper.cpp:main
+    ports:
+      - "8080:8080"
+    volumes:
+      - whisper_models:/models
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        if [ ! -f /models/ggml-base.bin ]; then
+          echo "Downloading whisper.cpp multilingual base model...";
+          /app/models/download-ggml-model.sh base /models;
+        fi &&
+        exec /app/build/bin/whisper-server -m /models/ggml-base.bin --host 0.0.0.0 --port 8080 -l auto
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/ >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 120s
+
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://yukti:yukti_local_password@db:5432/yukti
+      DATABASE_URL: ${DATABASE_URL:-postgresql://yukti_app:yukti_app_local_password@db:5432/yukti}
       SHOP_TIMEZONE: Asia/Kolkata
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:3000}
+      LOCAL_WHISPER_URL: ${LOCAL_WHISPER_URL:-http://whisper:8080}
       WISPR_API_KEY: ${WISPR_API_KEY:-}
       FALLBACK_STT_API_KEY: ${FALLBACK_STT_API_KEY:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
@@ -35,9 +79,16 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      auth-migrate:
+        condition: service_completed_successfully
+      whisper:
+        condition: service_started
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
     ports:
       - "3000:3000"
     environment:
@@ -47,3 +98,4 @@ services:
 
 volumes:
   voice_clips:
+  whisper_models:

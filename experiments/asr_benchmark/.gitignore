@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+models/
+audio/
+manifest.csv
+results*.csv
+.env
+*.log

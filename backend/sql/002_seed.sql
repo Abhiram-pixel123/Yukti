@@ -9,9 +9,9 @@ VALUES (
 
 INSERT INTO shop_roles (shop_id, key, label, permissions) VALUES
 ('11111111-1111-1111-1111-111111111111', 'owner', 'Owner', ARRAY['*']),
-('11111111-1111-1111-1111-111111111111', 'manager', 'Manager', ARRAY['order:create', 'order:update', 'order:mark_paid', 'stock:alert', 'purchase:create', 'purchase:approve']),
-('11111111-1111-1111-1111-111111111111', 'kitchen', 'Kitchen', ARRAY['order:update', 'stock:alert', 'purchase:create']),
-('11111111-1111-1111-1111-111111111111', 'waiter', 'Waiter', ARRAY['order:create', 'order:update', 'order:mark_paid']);
+('11111111-1111-1111-1111-111111111111', 'manager', 'Manager', ARRAY['order:create', 'order:update', 'order:mark_paid', 'stock:manage', 'purchase:create', 'purchase:approve', 'team:invite', 'transmission:view']),
+('11111111-1111-1111-1111-111111111111', 'kitchen', 'Kitchen', ARRAY['order:update', 'stock:alert']),
+('11111111-1111-1111-1111-111111111111', 'waiter', 'Waiter', ARRAY['order:create']);
 
 INSERT INTO profiles (user_id, shop_id, role_key, name, email, preferred_language, consent_version, consent_accepted_at) VALUES
 ('22222222-2222-2222-2222-222222222201', '11111111-1111-1111-1111-111111111111', 'owner', 'Hasini', 'owner@yukti.local', 'en', 'v1', NOW()),
