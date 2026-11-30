@@ -1,7 +1,7 @@
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    database_url: str = "postgresql://yukti:yukti_local_password@localhost:5432/yukti"
+    database_url: str = "postgresql://yukti_app@localhost:5432/yukti"
     shop_timezone: str = "Asia/Kolkata"
     frontend_origins: str = "http://localhost:3000"
     local_whisper_url: str = ""

@@ -182,7 +182,7 @@ def main():
     parser = argparse.ArgumentParser(description="Railway PostgreSQL Database Migration for Yukti")
     parser.add_argument("--database-url", default=os.getenv("MIGRATION_DATABASE_URL") or os.getenv("DATABASE_URL"),
                         help="PostgreSQL connection URL (admin user like 'postgres')")
-    parser.add_argument("--app-password", default=os.getenv("YUKTI_APP_PASSWORD") or "yukti_app_local_password",
+    parser.add_argument("--app-password", default=os.getenv("YUKTI_APP_PASSWORD"),
                         help="Password for application role 'yukti_app'")
     parser.add_argument("--verify-only", action="store_true",
                         help="Run schema verification only without applying SQL migrations")
@@ -191,6 +191,10 @@ def main():
     
     if not args.database_url:
         print("ERROR: Database URL is required. Provide --database-url or set DATABASE_URL environment variable.", file=sys.stderr)
+        sys.exit(1)
+
+    if not args.app_password:
+        print("ERROR: Application role password is required. Provide --app-password or set YUKTI_APP_PASSWORD.", file=sys.stderr)
         sys.exit(1)
         
     sql_dir = Path(__file__).resolve().parent / "sql"

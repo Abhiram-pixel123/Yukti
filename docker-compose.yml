@@ -3,7 +3,7 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: yukti
-      POSTGRES_PASSWORD: yukti_local_password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: yukti
     ports:
       - "5432:5432"
@@ -24,9 +24,9 @@ services:
   auth-migrate:
     image: postgres:16-alpine
     environment:
-      PGPASSWORD: yukti_local_password
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     entrypoint: ["psql"]
-    command: ["-v", "ON_ERROR_STOP=1", "-h", "db", "-U", "yukti", "-d", "yukti", "-f", "/migrations/003_operations_security.sql", "-f", "/migrations/004_orders_metadata.sql", "-f", "/migrations/007_local_auth.sql", "-f", "/migrations/008_local_registration_rls.sql", "-f", "/migrations/009_public_demo.sql"]
+    command: ["-v", "ON_ERROR_STOP=1", "-v", "app_password=${YUKTI_APP_PASSWORD:?Set YUKTI_APP_PASSWORD in .env}", "-h", "db", "-U", "yukti", "-d", "yukti", "-c", "SELECT set_config('app.yukti_app_password', :'app_password', false);", "-f", "/migrations/003_operations_security.sql", "-f", "/migrations/004_orders_metadata.sql", "-f", "/migrations/007_local_auth.sql", "-f", "/migrations/008_local_registration_rls.sql", "-f", "/migrations/009_public_demo.sql"]
     volumes:
       - ./backend/sql/003_operations_security.sql:/migrations/003_operations_security.sql:ro
       - ./backend/sql/004_orders_metadata.sql:/migrations/004_orders_metadata.sql:ro
@@ -65,7 +65,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgresql://yukti_app:yukti_app_local_password@db:5432/yukti}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://yukti_app:${YUKTI_APP_PASSWORD:?Set YUKTI_APP_PASSWORD in .env}@db:5432/yukti}
       SHOP_TIMEZONE: Asia/Kolkata
       FRONTEND_ORIGINS: "${FRONTEND_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
       LOCAL_WHISPER_URL: ${LOCAL_WHISPER_URL:-http://whisper:8080}

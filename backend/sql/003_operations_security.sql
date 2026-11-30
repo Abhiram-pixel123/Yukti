@@ -42,14 +42,14 @@ DO $$
 DECLARE
     app_pwd text := current_setting('app.yukti_app_password', true);
 BEGIN
-    IF app_pwd IS NULL OR app_pwd = '' THEN
-        app_pwd := 'yukti_app_local_password';
-    END IF;
-
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'yukti_app') THEN
-        EXECUTE format('CREATE ROLE yukti_app LOGIN PASSWORD %L', app_pwd);
+        IF app_pwd IS NULL OR app_pwd = '' THEN
+            CREATE ROLE yukti_app LOGIN;
+        ELSE
+            EXECUTE format('CREATE ROLE yukti_app LOGIN PASSWORD %L', app_pwd);
+        END IF;
     ELSE
-        IF current_setting('app.yukti_app_password', true) IS NOT NULL AND current_setting('app.yukti_app_password', true) <> '' THEN
+        IF app_pwd IS NOT NULL AND app_pwd <> '' THEN
             EXECUTE format('ALTER ROLE yukti_app WITH PASSWORD %L', app_pwd);
         END IF;
     END IF;

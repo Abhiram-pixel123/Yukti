@@ -10,12 +10,18 @@ Yukti is a voice-first operations, multilingual communication, and financial rec
 Docker Compose starts the database, backend, and frontend:
 
 ```bash
+cp .env.example .env
+# Replace both password values in .env with unique random passwords.
 docker compose up
 ```
 
+The `.env` file is ignored by Git; do not commit it. If you already have a
+database volume, keep using the credentials that initialized it or rotate the
+database passwords deliberately before changing them in `.env`.
+
 Open the application at [http://localhost:3000](http://localhost:3000). The backend health endpoint remains available at [http://localhost:8000/health](http://localhost:8000/health).
 
-Authentication is self-hosted by the FastAPI backend and PostgreSQL. Run `docker compose up --build`; no `.env` file, external identity provider, API key, or signing secret is needed. Owners create an account with their name, email, password, and restaurant name. Each account is permanently associated with its server-assigned restaurant and role. Passwords are stored as salted scrypt hashes; successful logins create random, database-backed sessions sent only in HttpOnly cookies.
+Authentication is self-hosted by the FastAPI backend and PostgreSQL. No external identity provider, API key, or signing secret is needed. Owners create an account with their name, email, password, and restaurant name. Each account is permanently associated with its server-assigned restaurant and role. Passwords are stored as salted scrypt hashes; successful logins create random, database-backed sessions sent only in HttpOnly cookies.
 
 ### Employee invitations
 
