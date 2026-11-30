@@ -1,0 +1,2111 @@
+[
+  {
+    "id": "dish_001",
+    "canonical_name": "Idli",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Idli"
+      ],
+      "te": [
+        "ఇడ్లీ",
+        "Idli"
+      ],
+      "hi": [
+        "इडली",
+        "Idli"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_002",
+    "canonical_name": "Sambar Idli",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Sambar Idli"
+      ],
+      "te": [
+        "సాంబార్ ఇడ్లీ",
+        "Sambar Idli"
+      ],
+      "hi": [
+        "सांभर इडली",
+        "Sambar Idli"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_003",
+    "canonical_name": "Ghee Podi Idli",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Ghee Podi Idli"
+      ],
+      "te": [
+        "నెయ్యి పొడి ఇడ్లీ",
+        "Ghee Podi Idli"
+      ],
+      "hi": [
+        "घी पोडी इडली",
+        "Ghee Podi Idli"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_004",
+    "canonical_name": "Medu Vada",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Medu Vada"
+      ],
+      "te": [
+        "మెదు వడ",
+        "Medu Vada"
+      ],
+      "hi": [
+        "मेदु वड़ा",
+        "Medu Vada"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_005",
+    "canonical_name": "Masala Dosa",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Masala Dosa"
+      ],
+      "te": [
+        "మసాలా దోసె",
+        "Masala Dosa"
+      ],
+      "hi": [
+        "मसाला डोसा",
+        "Masala Dosa"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_006",
+    "canonical_name": "Plain Dosa",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Plain Dosa"
+      ],
+      "te": [
+        "ప్లెయిన్ దోసె",
+        "Plain Dosa"
+      ],
+      "hi": [
+        "प्लेन डोसा",
+        "Plain Dosa"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_007",
+    "canonical_name": "Onion Dosa",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Onion Dosa"
+      ],
+      "te": [
+        "ఉల్లిపాయ దోసె",
+        "Onion Dosa"
+      ],
+      "hi": [
+        "प्याज डोसा",
+        "Onion Dosa"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_008",
+    "canonical_name": "Rava Dosa",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Rava Dosa"
+      ],
+      "te": [
+        "రవ్వ దోసె",
+        "Rava Dosa"
+      ],
+      "hi": [
+        "रवा डोसा",
+        "Rava Dosa"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_009",
+    "canonical_name": "Mysore Masala Dosa",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Mysore Masala Dosa"
+      ],
+      "te": [
+        "మైసూర్ మసాలా దోసె",
+        "Mysore Masala Dosa"
+      ],
+      "hi": [
+        "मैसूर मसाला डोसा",
+        "Mysore Masala Dosa"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_010",
+    "canonical_name": "Set Dosa",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Set Dosa"
+      ],
+      "te": [
+        "సెట్ దోసె",
+        "Set Dosa"
+      ],
+      "hi": [
+        "सेट डोसा",
+        "Set Dosa"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_011",
+    "canonical_name": "Uttapam",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Uttapam"
+      ],
+      "te": [
+        "ఉత్తప్పం",
+        "Uttapam"
+      ],
+      "hi": [
+        "उत्तपम",
+        "Uttapam"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_012",
+    "canonical_name": "Pesarattu",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Pesarattu"
+      ],
+      "te": [
+        "పెసరట్టు",
+        "Pesarattu"
+      ],
+      "hi": [
+        "पेसरट्टू",
+        "Pesarattu"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_013",
+    "canonical_name": "Upma",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Upma"
+      ],
+      "te": [
+        "ఉప్మా",
+        "Upma"
+      ],
+      "hi": [
+        "उपमा",
+        "Upma"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_014",
+    "canonical_name": "Pongal",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Pongal"
+      ],
+      "te": [
+        "పొంగల్",
+        "Pongal"
+      ],
+      "hi": [
+        "पोंगल",
+        "Pongal"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_015",
+    "canonical_name": "Poori",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Poori"
+      ],
+      "te": [
+        "పూరి",
+        "Poori"
+      ],
+      "hi": [
+        "पूरी",
+        "Poori"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_016",
+    "canonical_name": "Chapati",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Chapati"
+      ],
+      "te": [
+        "చపాతీ",
+        "Chapati"
+      ],
+      "hi": [
+        "चपाती",
+        "Chapati"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_017",
+    "canonical_name": "Parotta",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Parotta"
+      ],
+      "te": [
+        "పరోటా",
+        "Parotta"
+      ],
+      "hi": [
+        "परोटा",
+        "Parotta"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_018",
+    "canonical_name": "Curd Rice",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Curd Rice"
+      ],
+      "te": [
+        "పెరుగు అన్నం",
+        "Curd Rice"
+      ],
+      "hi": [
+        "दही चावल",
+        "Curd Rice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_019",
+    "canonical_name": "Lemon Rice",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Lemon Rice"
+      ],
+      "te": [
+        "నిమ్మకాయ అన్నం",
+        "Lemon Rice"
+      ],
+      "hi": [
+        "नींबू चावल",
+        "Lemon Rice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_020",
+    "canonical_name": "Tamarind Rice",
+    "category": "south_indian",
+    "aliases": {
+      "en": [
+        "Tamarind Rice"
+      ],
+      "te": [
+        "పులిహోర",
+        "Tamarind Rice"
+      ],
+      "hi": [
+        "इमली चावल",
+        "Tamarind Rice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_021",
+    "canonical_name": "Veg Biryani",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Veg Biryani"
+      ],
+      "te": [
+        "వెజ్ బిర్యానీ",
+        "Veg Biryani"
+      ],
+      "hi": [
+        "वेज बिरयानी",
+        "Veg Biryani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_022",
+    "canonical_name": "Paneer Biryani",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Paneer Biryani"
+      ],
+      "te": [
+        "పనీర్ బిర్యానీ",
+        "Paneer Biryani"
+      ],
+      "hi": [
+        "पनीर बिरयानी",
+        "Paneer Biryani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_023",
+    "canonical_name": "Chicken Biryani",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Chicken Biryani"
+      ],
+      "te": [
+        "చికెన్ బిర్యానీ",
+        "Chicken Biryani"
+      ],
+      "hi": [
+        "चिकन बिरयानी",
+        "Chicken Biryani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_024",
+    "canonical_name": "Chicken Dum Biryani",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Chicken Dum Biryani"
+      ],
+      "te": [
+        "చికెన్ దమ్ బిర్యానీ",
+        "Chicken Dum Biryani"
+      ],
+      "hi": [
+        "चिकन दम बिरयानी",
+        "Chicken Dum Biryani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_025",
+    "canonical_name": "Mutton Biryani",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Mutton Biryani"
+      ],
+      "te": [
+        "మటన్ బిర్యానీ",
+        "Mutton Biryani"
+      ],
+      "hi": [
+        "मटन बिरयानी",
+        "Mutton Biryani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_026",
+    "canonical_name": "Egg Biryani",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Egg Biryani"
+      ],
+      "te": [
+        "ఎగ్ బిర్యానీ",
+        "Egg Biryani"
+      ],
+      "hi": [
+        "अंडा बिरयानी",
+        "Egg Biryani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_027",
+    "canonical_name": "Prawn Biryani",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Prawn Biryani"
+      ],
+      "te": [
+        "రొయ్యల బిర్యానీ",
+        "Prawn Biryani"
+      ],
+      "hi": [
+        "झींगा बिरयानी",
+        "Prawn Biryani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_028",
+    "canonical_name": "Jeera Rice",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Jeera Rice"
+      ],
+      "te": [
+        "జీరా రైస్",
+        "Jeera Rice"
+      ],
+      "hi": [
+        "जीरा राइस",
+        "Jeera Rice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_029",
+    "canonical_name": "Steamed Rice",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Steamed Rice"
+      ],
+      "te": [
+        "వైట్ రైస్",
+        "Steamed Rice"
+      ],
+      "hi": [
+        "सादा चावल",
+        "Steamed Rice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_030",
+    "canonical_name": "Fried Rice",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Fried Rice"
+      ],
+      "te": [
+        "ఫ్రైడ్ రైస్",
+        "Fried Rice"
+      ],
+      "hi": [
+        "फ्राइड राइस",
+        "Fried Rice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_031",
+    "canonical_name": "Schezwan Fried Rice",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Schezwan Fried Rice"
+      ],
+      "te": [
+        "షెజ్వాన్ ఫ్రైడ్ రైస్",
+        "Schezwan Fried Rice"
+      ],
+      "hi": [
+        "शेज़वान फ्राइड राइस",
+        "Schezwan Fried Rice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_032",
+    "canonical_name": "Veg Pulao",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Veg Pulao"
+      ],
+      "te": [
+        "వెజ్ పులావ్",
+        "Veg Pulao"
+      ],
+      "hi": [
+        "वेज पुलाव",
+        "Veg Pulao"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_033",
+    "canonical_name": "Chicken Pulao",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Chicken Pulao"
+      ],
+      "te": [
+        "చికెన్ పులావ్",
+        "Chicken Pulao"
+      ],
+      "hi": [
+        "चिकन पुलाव",
+        "Chicken Pulao"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_034",
+    "canonical_name": "Curd Rice Bowl",
+    "category": "rice_biryani",
+    "aliases": {
+      "en": [
+        "Curd Rice Bowl"
+      ],
+      "te": [
+        "కర్డ్ రైస్",
+        "Curd Rice Bowl"
+      ],
+      "hi": [
+        "कर्ड राइस",
+        "Curd Rice Bowl"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_035",
+    "canonical_name": "Paneer Butter Masala",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Paneer Butter Masala"
+      ],
+      "te": [
+        "పనీర్ బటర్ మసాలా",
+        "Paneer Butter Masala"
+      ],
+      "hi": [
+        "पनीर बटर मसाला",
+        "Paneer Butter Masala"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_036",
+    "canonical_name": "Palak Paneer",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Palak Paneer"
+      ],
+      "te": [
+        "పాలక్ పనీర్",
+        "Palak Paneer"
+      ],
+      "hi": [
+        "पालक पनीर",
+        "Palak Paneer"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_037",
+    "canonical_name": "Kadai Paneer",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Kadai Paneer"
+      ],
+      "te": [
+        "కడాయి పనీర్",
+        "Kadai Paneer"
+      ],
+      "hi": [
+        "कड़ाही पनीर",
+        "Kadai Paneer"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_038",
+    "canonical_name": "Dal Tadka",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Dal Tadka"
+      ],
+      "te": [
+        "దాల్ తడ్కా",
+        "Dal Tadka"
+      ],
+      "hi": [
+        "दाल तड़का",
+        "Dal Tadka"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_039",
+    "canonical_name": "Dal Makhani",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Dal Makhani"
+      ],
+      "te": [
+        "దాల్ మఖనీ",
+        "Dal Makhani"
+      ],
+      "hi": [
+        "दाल मखनी",
+        "Dal Makhani"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_040",
+    "canonical_name": "Chana Masala",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Chana Masala"
+      ],
+      "te": [
+        "చనా మసాలా",
+        "Chana Masala"
+      ],
+      "hi": [
+        "छोले मसाला",
+        "Chana Masala"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_041",
+    "canonical_name": "Mixed Veg Curry",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Mixed Veg Curry"
+      ],
+      "te": [
+        "మిక్స్ వెజ్ కర్రీ",
+        "Mixed Veg Curry"
+      ],
+      "hi": [
+        "मिक्स वेज करी",
+        "Mixed Veg Curry"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_042",
+    "canonical_name": "Butter Chicken",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Butter Chicken"
+      ],
+      "te": [
+        "బటర్ చికెన్",
+        "Butter Chicken"
+      ],
+      "hi": [
+        "बटर चिकन",
+        "Butter Chicken"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_043",
+    "canonical_name": "Chicken Curry",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Chicken Curry"
+      ],
+      "te": [
+        "చికెన్ కర్రీ",
+        "Chicken Curry"
+      ],
+      "hi": [
+        "चिकन करी",
+        "Chicken Curry"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_044",
+    "canonical_name": "Chicken Korma",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Chicken Korma"
+      ],
+      "te": [
+        "చికెన్ కోర్మా",
+        "Chicken Korma"
+      ],
+      "hi": [
+        "चिकन कोरमा",
+        "Chicken Korma"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_045",
+    "canonical_name": "Mutton Curry",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Mutton Curry"
+      ],
+      "te": [
+        "మటన్ కర్రీ",
+        "Mutton Curry"
+      ],
+      "hi": [
+        "मटन करी",
+        "Mutton Curry"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_046",
+    "canonical_name": "Fish Curry",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Fish Curry"
+      ],
+      "te": [
+        "చేపల కూర",
+        "Fish Curry"
+      ],
+      "hi": [
+        "मछली करी",
+        "Fish Curry"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_047",
+    "canonical_name": "Prawn Masala",
+    "category": "curries",
+    "aliases": {
+      "en": [
+        "Prawn Masala"
+      ],
+      "te": [
+        "రొయ్యల మసాలా",
+        "Prawn Masala"
+      ],
+      "hi": [
+        "झींगा मसाला",
+        "Prawn Masala"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_048",
+    "canonical_name": "Gobi Manchurian",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Gobi Manchurian"
+      ],
+      "te": [
+        "గోబీ మంచూరియా",
+        "Gobi Manchurian"
+      ],
+      "hi": [
+        "गोभी मंचूरियन",
+        "Gobi Manchurian"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_049",
+    "canonical_name": "Paneer 65",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Paneer 65"
+      ],
+      "te": [
+        "పనీర్ 65",
+        "Paneer 65"
+      ],
+      "hi": [
+        "पनीर 65",
+        "Paneer 65"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_050",
+    "canonical_name": "Chicken 65",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Chicken 65"
+      ],
+      "te": [
+        "చికెన్ 65",
+        "Chicken 65"
+      ],
+      "hi": [
+        "चिकन 65",
+        "Chicken 65"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_051",
+    "canonical_name": "Chilli Chicken",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Chilli Chicken"
+      ],
+      "te": [
+        "చిల్లీ చికెన్",
+        "Chilli Chicken"
+      ],
+      "hi": [
+        "चिली चिकन",
+        "Chilli Chicken"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_052",
+    "canonical_name": "Chicken Lollipop",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Chicken Lollipop"
+      ],
+      "te": [
+        "చికెన్ లాలిపాప్",
+        "Chicken Lollipop"
+      ],
+      "hi": [
+        "चिकन लॉलीपॉप",
+        "Chicken Lollipop"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_053",
+    "canonical_name": "Pepper Chicken",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Pepper Chicken"
+      ],
+      "te": [
+        "పెప్పర్ చికెన్",
+        "Pepper Chicken"
+      ],
+      "hi": [
+        "पेपर चिकन",
+        "Pepper Chicken"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_054",
+    "canonical_name": "Veg Manchurian",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Veg Manchurian"
+      ],
+      "te": [
+        "వెజ్ మంచూరియా",
+        "Veg Manchurian"
+      ],
+      "hi": [
+        "वेज मंचूरियन",
+        "Veg Manchurian"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_055",
+    "canonical_name": "Crispy Corn",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Crispy Corn"
+      ],
+      "te": [
+        "క్రిస్పీ కార్న్",
+        "Crispy Corn"
+      ],
+      "hi": [
+        "क्रिस्पी कॉर्न",
+        "Crispy Corn"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_056",
+    "canonical_name": "French Fries",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "French Fries"
+      ],
+      "te": [
+        "ఫ్రెంచ్ ఫ్రైస్",
+        "French Fries"
+      ],
+      "hi": [
+        "फ्रेंच फ्राइज",
+        "French Fries"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_057",
+    "canonical_name": "Onion Pakora",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Onion Pakora"
+      ],
+      "te": [
+        "ఉల్లిపాయ పకోడీ",
+        "Onion Pakora"
+      ],
+      "hi": [
+        "प्याज पकौड़ा",
+        "Onion Pakora"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_058",
+    "canonical_name": "Samosa",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Samosa"
+      ],
+      "te": [
+        "సమోసా",
+        "Samosa"
+      ],
+      "hi": [
+        "समोसा",
+        "Samosa"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_059",
+    "canonical_name": "Spring Rolls",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Spring Rolls"
+      ],
+      "te": [
+        "స్ప్రింగ్ రోల్స్",
+        "Spring Rolls"
+      ],
+      "hi": [
+        "स्प्रिंग रोल्स",
+        "Spring Rolls"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_060",
+    "canonical_name": "Hara Bhara Kebab",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Hara Bhara Kebab"
+      ],
+      "te": [
+        "హరా భరా కబాబ్",
+        "Hara Bhara Kebab"
+      ],
+      "hi": [
+        "हरा भरा कबाब",
+        "Hara Bhara Kebab"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_061",
+    "canonical_name": "Fish Fry",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Fish Fry"
+      ],
+      "te": [
+        "ఫిష్ ఫ్రై",
+        "Fish Fry"
+      ],
+      "hi": [
+        "फिश फ्राई",
+        "Fish Fry"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_062",
+    "canonical_name": "Apollo Fish",
+    "category": "starters",
+    "aliases": {
+      "en": [
+        "Apollo Fish"
+      ],
+      "te": [
+        "అపోలో ఫిష్",
+        "Apollo Fish"
+      ],
+      "hi": [
+        "अपोलो फिश",
+        "Apollo Fish"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_063",
+    "canonical_name": "Butter Naan",
+    "category": "breads",
+    "aliases": {
+      "en": [
+        "Butter Naan"
+      ],
+      "te": [
+        "బటర్ నాన్",
+        "Butter Naan"
+      ],
+      "hi": [
+        "बटर नान",
+        "Butter Naan"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_064",
+    "canonical_name": "Garlic Naan",
+    "category": "breads",
+    "aliases": {
+      "en": [
+        "Garlic Naan"
+      ],
+      "te": [
+        "గార్లిక్ నాన్",
+        "Garlic Naan"
+      ],
+      "hi": [
+        "गार्लिक नान",
+        "Garlic Naan"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_065",
+    "canonical_name": "Tandoori Roti",
+    "category": "breads",
+    "aliases": {
+      "en": [
+        "Tandoori Roti"
+      ],
+      "te": [
+        "తందూరీ రోటీ",
+        "Tandoori Roti"
+      ],
+      "hi": [
+        "तंदूरी रोटी",
+        "Tandoori Roti"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_066",
+    "canonical_name": "Rumali Roti",
+    "category": "breads",
+    "aliases": {
+      "en": [
+        "Rumali Roti"
+      ],
+      "te": [
+        "రుమాలి రోటీ",
+        "Rumali Roti"
+      ],
+      "hi": [
+        "रुमाली रोटी",
+        "Rumali Roti"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_067",
+    "canonical_name": "Lachha Paratha",
+    "category": "breads",
+    "aliases": {
+      "en": [
+        "Lachha Paratha"
+      ],
+      "te": [
+        "లచ్చా పరాఠా",
+        "Lachha Paratha"
+      ],
+      "hi": [
+        "लच्छा पराठा",
+        "Lachha Paratha"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_068",
+    "canonical_name": "Kulcha",
+    "category": "breads",
+    "aliases": {
+      "en": [
+        "Kulcha"
+      ],
+      "te": [
+        "కుల్చా",
+        "Kulcha"
+      ],
+      "hi": [
+        "कुलचा",
+        "Kulcha"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_069",
+    "canonical_name": "Margherita Pizza",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "Margherita Pizza"
+      ],
+      "te": [
+        "మార్గెరిటా పిజ్జా",
+        "Margherita Pizza"
+      ],
+      "hi": [
+        "मार्घेरिटा पिज़्ज़ा",
+        "Margherita Pizza"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_070",
+    "canonical_name": "Farmhouse Pizza",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "Farmhouse Pizza"
+      ],
+      "te": [
+        "ఫార్మ్‌హౌస్ పిజ్జా",
+        "Farmhouse Pizza"
+      ],
+      "hi": [
+        "फार्महाउस पिज़्ज़ा",
+        "Farmhouse Pizza"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_071",
+    "canonical_name": "Paneer Pizza",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "Paneer Pizza"
+      ],
+      "te": [
+        "పనీర్ పిజ్జా",
+        "Paneer Pizza"
+      ],
+      "hi": [
+        "पनीर पिज़्ज़ा",
+        "Paneer Pizza"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_072",
+    "canonical_name": "Chicken Pizza",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "Chicken Pizza"
+      ],
+      "te": [
+        "చికెన్ పిజ్జా",
+        "Chicken Pizza"
+      ],
+      "hi": [
+        "चिकन पिज़्ज़ा",
+        "Chicken Pizza"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_073",
+    "canonical_name": "White Sauce Pasta",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "White Sauce Pasta"
+      ],
+      "te": [
+        "వైట్ సాస్ పాస్తా",
+        "White Sauce Pasta"
+      ],
+      "hi": [
+        "व्हाइट सॉस पास्ता",
+        "White Sauce Pasta"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_074",
+    "canonical_name": "Red Sauce Pasta",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "Red Sauce Pasta"
+      ],
+      "te": [
+        "రెడ్ సాస్ పాస్తా",
+        "Red Sauce Pasta"
+      ],
+      "hi": [
+        "रेड सॉस पास्ता",
+        "Red Sauce Pasta"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_075",
+    "canonical_name": "Mac and Cheese",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "Mac and Cheese"
+      ],
+      "te": [
+        "మాక్ అండ్ చీజ్",
+        "Mac and Cheese"
+      ],
+      "hi": [
+        "मैक एंड चीज़",
+        "Mac and Cheese"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_076",
+    "canonical_name": "Garlic Bread",
+    "category": "pizza_pasta",
+    "aliases": {
+      "en": [
+        "Garlic Bread"
+      ],
+      "te": [
+        "గార్లిక్ బ్రెడ్",
+        "Garlic Bread"
+      ],
+      "hi": [
+        "गार्लिक ब्रेड",
+        "Garlic Bread"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_077",
+    "canonical_name": "Veg Burger",
+    "category": "burgers_wraps",
+    "aliases": {
+      "en": [
+        "Veg Burger"
+      ],
+      "te": [
+        "వెజ్ బర్గర్",
+        "Veg Burger"
+      ],
+      "hi": [
+        "वेज बर्गर",
+        "Veg Burger"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_078",
+    "canonical_name": "Chicken Burger",
+    "category": "burgers_wraps",
+    "aliases": {
+      "en": [
+        "Chicken Burger"
+      ],
+      "te": [
+        "చికెన్ బర్గర్",
+        "Chicken Burger"
+      ],
+      "hi": [
+        "चिकन बर्गर",
+        "Chicken Burger"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_079",
+    "canonical_name": "Paneer Wrap",
+    "category": "burgers_wraps",
+    "aliases": {
+      "en": [
+        "Paneer Wrap"
+      ],
+      "te": [
+        "పనీర్ ర్యాప్",
+        "Paneer Wrap"
+      ],
+      "hi": [
+        "पनीर रैप",
+        "Paneer Wrap"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_080",
+    "canonical_name": "Chicken Shawarma",
+    "category": "burgers_wraps",
+    "aliases": {
+      "en": [
+        "Chicken Shawarma"
+      ],
+      "te": [
+        "చికెన్ షవర్మా",
+        "Chicken Shawarma"
+      ],
+      "hi": [
+        "चिकन शावरमा",
+        "Chicken Shawarma"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_081",
+    "canonical_name": "Veg Sandwich",
+    "category": "burgers_wraps",
+    "aliases": {
+      "en": [
+        "Veg Sandwich"
+      ],
+      "te": [
+        "వెజ్ శాండ్విచ్",
+        "Veg Sandwich"
+      ],
+      "hi": [
+        "वेज सैंडविच",
+        "Veg Sandwich"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_082",
+    "canonical_name": "Club Sandwich",
+    "category": "burgers_wraps",
+    "aliases": {
+      "en": [
+        "Club Sandwich"
+      ],
+      "te": [
+        "క్లబ్ శాండ్విచ్",
+        "Club Sandwich"
+      ],
+      "hi": [
+        "क्लब सैंडविच",
+        "Club Sandwich"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_083",
+    "canonical_name": "Pav Bhaji",
+    "category": "snacks",
+    "aliases": {
+      "en": [
+        "Pav Bhaji"
+      ],
+      "te": [
+        "పావ్ భాజీ",
+        "Pav Bhaji"
+      ],
+      "hi": [
+        "पाव भाजी",
+        "Pav Bhaji"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_084",
+    "canonical_name": "Vada Pav",
+    "category": "snacks",
+    "aliases": {
+      "en": [
+        "Vada Pav"
+      ],
+      "te": [
+        "వడా పావ్",
+        "Vada Pav"
+      ],
+      "hi": [
+        "वड़ा पाव",
+        "Vada Pav"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_085",
+    "canonical_name": "Pani Puri",
+    "category": "snacks",
+    "aliases": {
+      "en": [
+        "Pani Puri"
+      ],
+      "te": [
+        "పానీ పూరీ",
+        "Pani Puri"
+      ],
+      "hi": [
+        "पानी पुरी",
+        "Pani Puri"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_086",
+    "canonical_name": "Bhel Puri",
+    "category": "snacks",
+    "aliases": {
+      "en": [
+        "Bhel Puri"
+      ],
+      "te": [
+        "భేల్ పూరి",
+        "Bhel Puri"
+      ],
+      "hi": [
+        "भेल पूरी",
+        "Bhel Puri"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_087",
+    "canonical_name": "Dahi Puri",
+    "category": "snacks",
+    "aliases": {
+      "en": [
+        "Dahi Puri"
+      ],
+      "te": [
+        "దహీ పూరి",
+        "Dahi Puri"
+      ],
+      "hi": [
+        "दही पूरी",
+        "Dahi Puri"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_088",
+    "canonical_name": "Kachori",
+    "category": "snacks",
+    "aliases": {
+      "en": [
+        "Kachori"
+      ],
+      "te": [
+        "కచోరీ",
+        "Kachori"
+      ],
+      "hi": [
+        "कचौड़ी",
+        "Kachori"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_089",
+    "canonical_name": "Dhokla",
+    "category": "snacks",
+    "aliases": {
+      "en": [
+        "Dhokla"
+      ],
+      "te": [
+        "ఢోక్లా",
+        "Dhokla"
+      ],
+      "hi": [
+        "ढोकला",
+        "Dhokla"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_090",
+    "canonical_name": "Gulab Jamun",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Gulab Jamun"
+      ],
+      "te": [
+        "గులాబ్ జామున్",
+        "Gulab Jamun"
+      ],
+      "hi": [
+        "गुलाब जामुन",
+        "Gulab Jamun"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_091",
+    "canonical_name": "Rasgulla",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Rasgulla"
+      ],
+      "te": [
+        "రసగుల్లా",
+        "Rasgulla"
+      ],
+      "hi": [
+        "रसगुल्ला",
+        "Rasgulla"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_092",
+    "canonical_name": "Double Ka Meetha",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Double Ka Meetha"
+      ],
+      "te": [
+        "డబుల్ కా మీఠా",
+        "Double Ka Meetha"
+      ],
+      "hi": [
+        "डबल का मीठा",
+        "Double Ka Meetha"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_093",
+    "canonical_name": "Qubani Ka Meetha",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Qubani Ka Meetha"
+      ],
+      "te": [
+        "ఖుబానీ కా మీఠా",
+        "Qubani Ka Meetha"
+      ],
+      "hi": [
+        "खुबानी का मीठा",
+        "Qubani Ka Meetha"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_094",
+    "canonical_name": "Payasam",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Payasam"
+      ],
+      "te": [
+        "పాయసం",
+        "Payasam"
+      ],
+      "hi": [
+        "पायसम",
+        "Payasam"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_095",
+    "canonical_name": "Kheer",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Kheer"
+      ],
+      "te": [
+        "ఖీర్",
+        "Kheer"
+      ],
+      "hi": [
+        "खीर",
+        "Kheer"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_096",
+    "canonical_name": "Brownie",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Brownie"
+      ],
+      "te": [
+        "బ్రౌనీ",
+        "Brownie"
+      ],
+      "hi": [
+        "ब्राउनी",
+        "Brownie"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_097",
+    "canonical_name": "Ice Cream",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Ice Cream"
+      ],
+      "te": [
+        "ఐస్ క్రీమ్",
+        "Ice Cream"
+      ],
+      "hi": [
+        "आइसक्रीम",
+        "Ice Cream"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_098",
+    "canonical_name": "Kulfi",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Kulfi"
+      ],
+      "te": [
+        "కుల్ఫీ",
+        "Kulfi"
+      ],
+      "hi": [
+        "कुल्फी",
+        "Kulfi"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_099",
+    "canonical_name": "Cheesecake",
+    "category": "desserts",
+    "aliases": {
+      "en": [
+        "Cheesecake"
+      ],
+      "te": [
+        "చీజ్ కేక్",
+        "Cheesecake"
+      ],
+      "hi": [
+        "चीज़केक",
+        "Cheesecake"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_100",
+    "canonical_name": "Water Bottle",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Water Bottle"
+      ],
+      "te": [
+        "వాటర్ బాటిల్",
+        "Water Bottle"
+      ],
+      "hi": [
+        "पानी की बोतल",
+        "Water Bottle"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_101",
+    "canonical_name": "Buttermilk",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Buttermilk"
+      ],
+      "te": [
+        "మజ్జిగ",
+        "Buttermilk"
+      ],
+      "hi": [
+        "छाछ",
+        "Buttermilk"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_102",
+    "canonical_name": "Sweet Lassi",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Sweet Lassi"
+      ],
+      "te": [
+        "స్వీట్ లస్సీ",
+        "Sweet Lassi"
+      ],
+      "hi": [
+        "मीठी लस्सी",
+        "Sweet Lassi"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_103",
+    "canonical_name": "Mango Lassi",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Mango Lassi"
+      ],
+      "te": [
+        "మ్యాంగో లస్సీ",
+        "Mango Lassi"
+      ],
+      "hi": [
+        "मैंगो लस्सी",
+        "Mango Lassi"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_104",
+    "canonical_name": "Masala Chai",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Masala Chai"
+      ],
+      "te": [
+        "మసాలా టీ",
+        "Masala Chai"
+      ],
+      "hi": [
+        "मसाला चाय",
+        "Masala Chai"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_105",
+    "canonical_name": "Filter Coffee",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Filter Coffee"
+      ],
+      "te": [
+        "ఫిల్టర్ కాఫీ",
+        "Filter Coffee"
+      ],
+      "hi": [
+        "फिल्टर कॉफी",
+        "Filter Coffee"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_106",
+    "canonical_name": "Cold Coffee",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Cold Coffee"
+      ],
+      "te": [
+        "కోల్డ్ కాఫీ",
+        "Cold Coffee"
+      ],
+      "hi": [
+        "कोल्ड कॉफी",
+        "Cold Coffee"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_107",
+    "canonical_name": "Fresh Lime Soda",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Fresh Lime Soda"
+      ],
+      "te": [
+        "ఫ్రెష్ లైమ్ సోడా",
+        "Fresh Lime Soda"
+      ],
+      "hi": [
+        "फ्रेश लाइम सोडा",
+        "Fresh Lime Soda"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_108",
+    "canonical_name": "Mango Juice",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Mango Juice"
+      ],
+      "te": [
+        "మామిడి జ్యూస్",
+        "Mango Juice"
+      ],
+      "hi": [
+        "आम का जूस",
+        "Mango Juice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_109",
+    "canonical_name": "Orange Juice",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Orange Juice"
+      ],
+      "te": [
+        "ఆరెంజ్ జ్యూస్",
+        "Orange Juice"
+      ],
+      "hi": [
+        "संतरे का जूस",
+        "Orange Juice"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_110",
+    "canonical_name": "Soft Drink",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Soft Drink"
+      ],
+      "te": [
+        "సాఫ్ట్ డ్రింక్",
+        "Soft Drink"
+      ],
+      "hi": [
+        "सॉफ्ट ड्रिंक",
+        "Soft Drink"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  },
+  {
+    "id": "dish_111",
+    "canonical_name": "Milkshake",
+    "category": "beverages",
+    "aliases": {
+      "en": [
+        "Milkshake"
+      ],
+      "te": [
+        "మిల్క్ షేక్",
+        "Milkshake"
+      ],
+      "hi": [
+        "मिल्कशेक",
+        "Milkshake"
+      ]
+    },
+    "notes": "Generic catalog entry; restaurants should map this canonical item to their own menu/product IDs."
+  }
+]

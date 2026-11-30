@@ -1,0 +1,17 @@
+{
+  "dataset": "Yukti multilingual restaurant-order text dataset",
+  "version": "1.0.0",
+  "record_format": "jsonl",
+  "fields": {
+    "id": "Unique example identifier",
+    "language": "en, te, hi, te-en, or hi-en",
+    "language_mode": "monolingual or code_switch",
+    "utterance": "Synthetic user-facing utterance in original script/code-switch form",
+    "items": "Array of {canonical_name, category, quantity}",
+    "table_number": "Integer or null",
+    "special_instructions": "Array of tags: no_onion, less_spicy, extra_spicy, no_coriander, takeaway",
+    "source": "synthetic_template",
+    "split": "train"
+  },
+  "note": "Text-only parser data; not audio or acoustic ASR training data."
+}
